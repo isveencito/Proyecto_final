@@ -50,7 +50,11 @@ Manipulación de datos (CRUD)
 El sistema permitirá:
 
 Agregar datos
+
 Buscar información
+
 Editar registros
+
 Eliminar datos
+
 Tambien se usaran las list para crear crear las listas mismamente y ya que estas se puede modificar sus variables es lo mas efectivo
