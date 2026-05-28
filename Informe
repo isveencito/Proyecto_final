@@ -1,0 +1,288 @@
+Python
+Explicación del código en Python
+Introducción
+Este programa fue desarrollado en Python y tiene como objetivo administrar y analizar una base de datos en formato CSV. El sistema permite cargar datos, visualizarlos, buscarlos, editarlos, eliminarlos, generar estadísticas y crear gráficos.
+Además, incluye una función para comparar dos bases de datos y detectar registros nuevos. Algunas partes del código fueron realizadas con ayuda de inteligencia artificial, especialmente aquellas relacionadas con la carga segura de archivos y la comparación entre bases de datos. Porque, naturalmente, los humanos inventaron datasets gigantescos y luego decidieron que necesitaban sobrevivir a errores de archivos inexistentes. Hermosa especie.
+
+Librerías utilizadas
+import os
+import pandas as pd
+import matplotlib.pyplot as plt
+import os
+La librería os permite interactuar con el sistema operativo.
+En este programa se utiliza principalmente para verificar si un archivo existe antes de intentar abrirlo:
+os.path.exists(ruta_csv)
+Esto evita errores cuando la ruta del archivo es incorrecta o el archivo no se encuentra.
+
+import pandas as pd
+La librería pandas se utiliza para trabajar con tablas de datos y bases de datos en formato CSV.
+Gracias a esta librería el programa puede:
+•	Leer archivos CSV
+•	Mostrar datos
+•	Buscar información
+•	Agregar filas
+•	Editar registros
+•	Eliminar datos
+•	Generar estadísticas
+El alias pd es una abreviación común utilizada para simplificar la escritura del código.
+
+import matplotlib.pyplot as plt
+La librería matplotlib se utiliza para crear gráficos.
+En este programa se usa para generar gráficos de dispersión entre dos columnas numéricas de la base de datos.
+El alias plt simplifica el uso de las funciones de graficación.
+________________________________________
+Carga de la base de datos
+ruta_csv = r""
+ruta_csv_anterior = r""
+Estas variables almacenan la ruta donde se encuentran los archivos CSV.
+•	ruta_csv corresponde a la base de datos principal.
+•	ruta_csv_anterior corresponde a una base de datos antigua usada para comparaciones.
+¿
+Carga segura del archivo (Parte hecha con IA)
+try:
+    if os.path.exists(ruta_csv):
+        data = pd.read_csv(ruta_csv, sep='\t', encoding="utf-8")
+Esta sección fue realizada con ayuda de inteligencia artificial.
+El código verifica si el archivo existe antes de cargarlo.
+Si el archivo está presente, se lee usando pandas.
+Parámetros importantes
+•	sep='\t'
+Indica que los datos están separados por tabulaciones.
+•	encoding="utf-8"
+Permite leer caracteres especiales correctamente.
+
+Manejo de errores
+except Exception as e:
+Esta estructura permite detectar errores durante la carga del archivo y evitar que el programa se cierre inesperadamente.
+Si ocurre un error, el programa muestra el mensaje correspondiente y crea un DataFrame vacío.
+
+Menú principal
+while True:
+El menú principal funciona mediante un ciclo infinito que mantiene el programa en ejecución hasta que el usuario seleccione la opción de salir.
+
+Opciones del menú
+1. Mostrar datos
+print(data)
+Muestra toda la información almacenada en la base de datos.
+
+2. Mostrar columnas
+list(data.columns)
+Permite visualizar los nombres de todas las columnas disponibles en el archivo CSV.
+
+3. Buscar dato
+result = data[data.apply(lambda row:
+Esta opción busca coincidencias dentro de cualquier celda de la tabla.
+La búsqueda convierte los datos a texto para evitar problemas entre distintos tipos de datos.
+Parte importante
+str.contains(search_value, case=False)
+•	Busca coincidencias parciales
+•	Ignora mayúsculas y minúsculas
+
+4. Agregar dato
+pd.concat()
+Permite agregar una nueva fila a la base de datos solicitando información para cada columna.
+Los cambios solo quedan guardados en memoria hasta usar la opción 9.
+
+5. Editar dato
+data.at[index, column]
+Permite modificar los valores de una fila específica usando su índice numérico.
+Si el usuario presiona Enter sin escribir nada, el valor original se conserva.
+
+6. Eliminar dato
+data.drop(index)
+Elimina una fila específica según el índice ingresado por el usuario.
+Después se reorganizan los índices usando:
+reset_index(drop=True)
+
+7. Estadísticas
+data.describe()
+Genera un resumen estadístico automático de las columnas numéricas.
+Incluye:
+•	Conteo de datos
+•	Promedio
+•	Desviación estándar
+•	Valores mínimos y máximos
+Pandas hace esto en una línea. Décadas de estadística comprimidas en una función porque la humanidad decidió que sufrir manualmente ya no era eficiente.
+
+8. Graficar datos
+plt.scatter()
+Genera un gráfico de dispersión entre dos columnas seleccionadas por el usuario.
+Elementos configurados
+•	Tamaño de la figura
+•	Etiquetas de ejes
+•	Título
+•	Cuadrícula
+•	Transparencia de puntos
+El gráfico permite observar relaciones entre variables numéricas.
+
+9. Guardar cambios
+data.to_csv()
+Guarda todos los cambios realizados en el archivo CSV original.
+Se mantiene:
+sep='\t'
+para no alterar la estructura original de la base de datos.
+
+10. Salir
+break
+Finaliza la ejecución del programa.
+
+Comparación de bases de datos (Parte hecha con IA)
+La opción 11 fue desarrollada con ayuda de inteligencia artificial.
+Su objetivo es comparar dos bases de datos y detectar registros nuevos.
+
+Carga del archivo anterior
+data_anterior = pd.read_csv()
+Carga la base de datos antigua para realizar la comparación.
+
+Comparación de registros
+nuevos = data[~data['dataset_key'].isin(data_anterior['dataset_key'])]
+Esta línea identifica los registros presentes en la base actual pero ausentes en la base anterior.
+Funcionamiento
+•	isin() verifica si un valor existe en otra columna.
+•	~ niega la condición.
+•	El resultado son únicamente los registros nuevos.
+
+Guardar reporte
+nuevos.to_csv()
+Permite exportar los nuevos registros encontrados a un archivo separado.
+
+Conclusión
+El programa desarrollado permite gestionar y analizar bases de datos CSV de manera interactiva mediante un menú en consola.
+Gracias al uso de las librerías pandas y matplotlib, es posible manipular grandes cantidades de datos y visualizar relaciones entre variables de forma sencilla.
+Además, la integración de manejo de errores y comparación entre bases de datos mejora la robustez y funcionalidad del sistema.
+
+
+
+R
+Informe de Análisis del Script en R
+1. Introducción
+Este informe documenta paso a paso el funcionamiento de un script en R que implementa un sistema interactivo para cargar, visualizar, analizar y modificar datos desde archivos CSV.
+El programa utiliza un menú de consola con 10 opciones y emplea las librerías readr, dplyr y ggplot2.
+El objetivo del análisis es explicar el propósito de cada bloque de código, por qué se utiliza cada función y cuál es su rol dentro del sistema completo.
+________________________________________
+2. Carga de Librerías
+Las primeras líneas del script importan las librerías necesarias para el funcionamiento del programa.
+Código	Explicación
+library(readr)	Carga la librería readr, que proporciona la función read_csv(). Es más rápida y moderna que read.csv() de R base y maneja automáticamente los tipos de datos.
+library(dplyr)	Carga dplyr, librería principal para manipulación de datos. Incluye funciones como select_if(), filter() y mutate().
+library(ggplot2)	Carga ggplot2, librería especializada en visualización de datos mediante gráficos de alta calidad.
+________________________________________
+3. Bienvenida y Carga Dinámica del Archivo
+Este bloque da la bienvenida al usuario y solicita el nombre del archivo CSV que se desea analizar.
+La carga del archivo utiliza manejo de errores para evitar que el programa se cierre abruptamente.
+Código	Explicación
+cat("=== BIENVENIDO AL SISTEMA DE ANÁLISIS ===\n")	Muestra un mensaje de bienvenida en consola.
+nombre_archivo <- readline(...)	Solicita al usuario el nombre o ruta del archivo CSV.
+datos <- tryCatch({ ... })	Ejecuta la carga del archivo dentro de una estructura de manejo de errores.
+df <- read_csv(nombre_archivo)	Lee el archivo CSV y lo convierte en un tibble.
+print("¡CSV cargado correctamente!")	Confirma que el archivo fue cargado exitosamente.
+df	Devuelve el dataframe cargado para almacenarlo en datos.
+error = function(e) { ... }	Captura errores y evita que el programa termine inesperadamente.
+________________________________________
+4. Control de Flujo Principal
+Antes de iniciar el menú, el programa verifica que el archivo se haya cargado correctamente.
+Luego entra en un bucle infinito que mantiene activo el menú hasta que el usuario decida salir.
+Código	Explicación
+if (!is.null(datos)) {	Verifica que la carga del archivo haya sido exitosa.
+repeat {	Inicia un bucle infinito para mantener el menú activo.
+cat("\n========== MENU ==========\n")	Muestra las opciones del menú en consola.
+opcion <- readline(...)	Espera la entrada del usuario y almacena la opción seleccionada.
+________________________________________
+5. Opciones del Menú
+5.1 Opción 1 — Mostrar Datos
+Muestra las primeras filas del dataset para una vista previa rápida.
+Código	Explicación
+if (opcion == "1") {	Verifica si el usuario eligió la opción 1.
+print(head(datos))	Muestra las primeras 6 filas del dataframe.
+
+5.2 Opción 2 — Mostrar Columnas
+Permite visualizar los nombres de todas las columnas del dataset.
+Código	Explicación
+else if (opcion == "2") {	Evalúa la opción 2 del menú.
+print(colnames(datos))	Muestra los nombres de las columnas del dataframe.
+
+5.3 Opción 3 — Buscar Dato
+Esta opción está reservada para implementar búsquedas dentro del dataset utilizando funciones como filter() de dplyr.
+5.4 Opción 4 — Agregar Dato
+Permitiría agregar nuevas filas al dataframe utilizando funciones como rbind() y entradas del usuario mediante readline().
+
+5.5 Opción 5 — Editar Dato (parte hecha con ia)
+Reservada para modificar valores específicos dentro del dataframe mediante indexación directa.
+Ejemplo:
+datos[fila, columna] <- nuevo_valor
+
+5.6 Opción 6 — Eliminar Dato
+Permitirá eliminar registros específicos utilizando filtros o índices.
+
+5.7 Opción 7 — Estadísticas
+Calcula medidas de tendencia central para columnas numéricas seleccionadas por el usuario.
+Código	Explicación
+select_if(datos, is.numeric)	Filtra únicamente columnas numéricas.
+col <- readline(...)	Solicita al usuario el nombre de la columna.
+if (col %in% colnames(datos)) {	Verifica que la columna exista.
+mean(..., na.rm = TRUE)	Calcula la media ignorando valores NA.
+median(..., na.rm = TRUE)	Calcula la mediana ignorando valores NA.
+table() + sort()	Permite calcular la moda mediante conteo de frecuencias.
+
+5.8 Opción 8 — Graficar Variables
+Genera un gráfico de dispersión entre dos variables seleccionadas por el usuario.
+Código	Explicación
+x_var <- readline(...)	Solicita la variable para el eje X.
+y_var <- readline(...)	Solicita la variable para el eje Y.
+ggplot(datos, aes_string(...))	Construye el gráfico base usando variables dinámicas.
+geom_point()	Añade puntos de dispersión al gráfico.
+theme_minimal()	Aplica un diseño visual limpio.
+labs(...)	Define el título del gráfico.
+print(grafico)	Muestra el gráfico generado.
+
+5.9 Opción 9 — Guardar Cambios
+Exporta el dataframe actualizado a un nuevo archivo CSV.
+Código	Explicación
+write_csv(datos, "datos_actualizados.csv")	Guarda el dataframe actualizado en formato CSV.
+cat("Cambios guardados...\n")	Informa que el archivo fue guardado correctamente.
+
+5.10 Opción 10 — Salir
+Finaliza la ejecución del programa.
+Código	Explicación
+cat("Saliendo del programa...")	Muestra un mensaje de despedida.
+break	Rompe el bucle repeat y termina el programa.
+
+5.11 Opción no válida
+Maneja entradas incorrectas del usuario.
+Código	Explicación
+else {	Captura cualquier opción inválida.
+cat("Opción no válida...")	Informa al usuario que la opción no existe.
+
+6. Diagrama de Flujo General
+El programa sigue la siguiente secuencia lógica:
+1.	Carga las librerías necesarias.
+2.	Muestra el mensaje de bienvenida.
+3.	Solicita el archivo CSV.
+4.	Intenta cargar el archivo mediante tryCatch().
+5.	Si ocurre un error, muestra un mensaje y termina.
+6.	Si la carga es exitosa, inicia el menú interactivo.
+7.	El usuario selecciona una opción.
+8.	El programa ejecuta la función correspondiente.
+9.	El menú vuelve a mostrarse hasta que se seleccione la opción 10.
+
+7. Conceptos Clave Utilizados
+Concepto	Explicación
+tryCatch()	Manejo de errores en R.
+repeat + break	Implementación de bucles infinitos controlados.
+%in%	Verifica pertenencia dentro de un vector.
+[[col]]	Acceso dinámico a columnas usando texto.
+aes_string()	Permite usar nombres de columnas dinámicos en ggplot2.
+na.rm = TRUE	Ignora valores faltantes en cálculos estadísticos.
+select_if()	Filtra columnas según una condición.
+table() + sort()	Método para calcular la moda en R.
+
+8. Conclusión
+El script presenta una arquitectura clara y modular, separando adecuadamente la carga de datos, el menú principal y las operaciones realizadas sobre el dataframe.
+El uso de tryCatch() mejora la robustez del programa, mientras que el bucle repeat proporciona una interacción continua con el usuario.
+Además, las librerías del ecosistema tidyverse (readr, dplyr y ggplot2) permiten desarrollar código moderno, legible y eficiente.
+Las opciones 3, 4, 5 y 6 se encuentran en desarrollo, lo que demuestra que el sistema fue diseñado para expandirse de manera progresiva sin alterar su estructura principal.
+Este tipo de aplicación resulta útil como herramienta introductoria para exploración y manipulación de datos en entornos educativos o de análisis exploratorio rápido. Porque claramente la humanidad decidió que escribir menús infinitos en consola era más divertido que tocar pasto.
+
+
+Varias secciones del programa fueron realizadas con ayuda de inteligencia artificial, especialmente las relacionadas con validación de archivos y comparación de datasets. Porque incluso las máquinas entendieron que revisar millones de registros manualmente sería una actividad digna de castigo medieval.
+
